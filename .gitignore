@@ -1,0 +1,8 @@
+# Go 测试与构建产物
+*.test
+*.out
+*.exe
+
+# go-opus RFC 6716/8251 一致性向量载荷按需下载（受分发限制，永不入库）；
+# 仅 testdata/vectors.sha256 校验和随仓库分发。
+/internal/goopus/testdata/vectors/

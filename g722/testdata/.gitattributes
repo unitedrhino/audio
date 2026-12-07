@@ -1,0 +1,3 @@
+*.g722 binary -eol
+*.pcm binary -eol
+*.wav binary -eol
