@@ -1,0 +1,109 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # 三平台矩阵：构建 + 测试 + vet，全部 CGO_ENABLED=0（纯 Go 门禁的一部分）。
+  test:
+    name: test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.x"
+
+      - name: Build
+        env:
+          CGO_ENABLED: "0"
+          GOWORK: "off"
+        run: go build ./...
+
+      - name: Test
+        env:
+          CGO_ENABLED: "0"
+          GOWORK: "off"
+        run: go test -p 4 ./...
+
+      - name: Vet
+        env:
+          CGO_ENABLED: "0"
+          GOWORK: "off"
+        run: go vet ./...
+
+  # 独立纯 Go 门禁：禁止 replace/exclude，强制 CGO_ENABLED=0 与 GOWORK=off。
+  pure-go-gate:
+    name: pure-go gate (no-replace)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.x"
+
+      - name: No replace/exclude directives
+        run: |
+          if grep -nE '^[[:space:]]*(replace|exclude)[[:space:]]' go.mod; then
+            echo "::error::go.mod must not contain replace/exclude directives"
+            exit 1
+          fi
+
+      - name: Build, vet, test
+        env:
+          CGO_ENABLED: "0"
+          GOWORK: "off"
+        run: |
+          go build ./...
+          go vet ./...
+          go test -p 4 ./...
+
+  # 交叉架构编译（仅构建；386 是唯一 32-bit int 路径）。
+  cross-arch:
+    name: build ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: ["386", "arm64"]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.x"
+
+      - name: Build
+        env:
+          CGO_ENABLED: "0"
+          GOWORK: "off"
+          GOARCH: ${{ matrix.arch }}
+        run: go build ./...
+
+  # 可运行示例：PCMA → AAC 转码闭环。
+  example:
+    name: example pcma-to-aac
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.x"
+
+      - name: Run example
+        env:
+          CGO_ENABLED: "0"
+          GOWORK: "off"
+        run: go run ./examples/pcma-to-aac
