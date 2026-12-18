@@ -24,6 +24,7 @@
 - 🧪 **真实人声验证**：CC0 真实语音样例内置仓库，内置语音参考回归无需 FFmpeg
 - 📖 **来源可追溯**：相关包文档与 `testdata/README.txt` 记录算法来源、参考实现、样例许可与核验方式
 - 🤝 **联犀生态**：[unitedrhino/things](https://github.com/unitedrhino/things)（联犀 IoT 平台）的音视频接入链路使用同源实现，见[社区与共建](#社区与共建)
+- 🎬 **音视频联动**：配套纯 Go 视频编解码与 H.265→H.264 转码库 [unitedrhino/video](https://github.com/unitedrhino/video)（H.264/H.265/HEIC、RK3576 MPP 硬件后端与多架构 SIMD），与本仓库音频能力共同组成联犀纯 Go 实时音视频底座
 
 ## 转码格式矩阵
 
@@ -219,7 +220,8 @@ PR 欢迎提交，`go test ./...` 必须通过——套件内置 CC0 真实人�
 
 - 提 Issue / PR：本仓库
 - ⭐ 欢迎 Star 我们的物联网平台 [unitedrhino/things](https://github.com/unitedrhino/things)——联犀，**AI · 物联网 · SaaS 开发底座**：快速接入设备，用你熟悉的 AI（Skills / CLI）接入与调试设备，结合设备数据与业务工具构建自己的 AI 应用，再扩展为面向客户的 SaaS、行业应用与智能终端；基础版永久免费，支持私有部署。官网：[unitedrhino.com](https://www.unitedrhino.com/zh-CN)
-- 扫码关注公众号「云物通科技」，获取版本更新与音频转码实践分享，一起共建：
+- 🎬 音视频联动：配套视频库 [unitedrhino/video](https://github.com/unitedrhino/video)——纯 Go H.264/H.265 编解码、HEIC 与 H.265→H.264 实时转码
+- 扫码关注公众号「云物通科技」，获取版本更新与音视频转码实践分享，一起共建：
 
 <p align="center">
   <img src="assets/wechat-official-account.jpg" alt="微信公众号二维码" width="200"/>

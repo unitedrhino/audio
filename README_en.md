@@ -24,6 +24,7 @@ Decoding correctness is verified **byte-for-byte against real voice samples and 
 - 🧪 **Real-voice verification**: CC0 real speech fixtures are built into the repository; built-in voice reference regressions run without FFmpeg
 - 📖 **Traceable provenance**: relevant package docs and fixture notes document algorithm origin, reference implementations, fixture licenses and verification methods in its package doc and `testdata/README.txt`
 - 🤝 **UnitedRhino ecosystem**: [unitedrhino/things](https://github.com/unitedrhino/things) (the UnitedRhino IoT platform) uses the same implementation lineage in its audio/video ingestion pipeline, see [Community](#community)
+- 🎬 **Audio/video pairing**: pair with [unitedrhino/video](https://github.com/unitedrhino/video), the pure-Go H.264/H.265 codec, HEIC and H.265→H.264 transcoding library (RK3576 MPP hardware backend and multi-architecture SIMD), to build a complete pure-Go real-time audio/video stack
 
 ## Transcoding format matrix
 
@@ -219,7 +220,8 @@ Join us in any of these ways:
 
 - Issues / PRs: this repository
 - ⭐ Star our IoT platform [unitedrhino/things](https://github.com/unitedrhino/things) — **UnitedRhino, the AI · IoT · SaaS foundation**: connect devices in minutes, debug them with your own AI (Skills / CLI), and combine device data with business tools to build AI applications, then grow them into customer-facing SaaS, industry apps and smart terminals. Free basic edition, private deployment supported. Website: [unitedrhino.com](https://www.unitedrhino.com/zh-CN)
-- Follow our WeChat Official Account (云物通科技) for release updates and audio-transcoding write-ups:
+- 🎬 Audio/video pairing: [unitedrhino/video](https://github.com/unitedrhino/video) — pure-Go H.264/H.265 codecs, HEIC and H.265→H.264 streaming transcoding
+- Follow our WeChat Official Account (云物通科技) for release updates and audio/video transcoding write-ups:
 
 <p align="center">
   <img src="assets/wechat-official-account.jpg" alt="WeChat Official Account QR code" width="200"/>
